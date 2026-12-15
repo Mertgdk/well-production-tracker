@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WellTracker.Api", "backend\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WellTracker.Tests", "backend\WellTracker.Tests\WellTracker.Tests.csproj", "{C35899F1-3BA2-4BDE-84EC-0E4EC9CFBDAE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WellTracker.Benchmarks", "backend\WellTracker.Benchmarks\WellTracker.Benchmarks.csproj", "{8EB1DF96-07C3-4DCD-8AE7-ABB52C385565}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -43,6 +45,18 @@ Global
 		{C35899F1-3BA2-4BDE-84EC-0E4EC9CFBDAE}.Release|x64.Build.0 = Release|Any CPU
 		{C35899F1-3BA2-4BDE-84EC-0E4EC9CFBDAE}.Release|x86.ActiveCfg = Release|Any CPU
 		{C35899F1-3BA2-4BDE-84EC-0E4EC9CFBDAE}.Release|x86.Build.0 = Release|Any CPU
+		{8EB1DF96-07C3-4DCD-8AE7-ABB52C385565}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8EB1DF96-07C3-4DCD-8AE7-ABB52C385565}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8EB1DF96-07C3-4DCD-8AE7-ABB52C385565}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{8EB1DF96-07C3-4DCD-8AE7-ABB52C385565}.Debug|x64.Build.0 = Debug|Any CPU
+		{8EB1DF96-07C3-4DCD-8AE7-ABB52C385565}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{8EB1DF96-07C3-4DCD-8AE7-ABB52C385565}.Debug|x86.Build.0 = Debug|Any CPU
+		{8EB1DF96-07C3-4DCD-8AE7-ABB52C385565}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8EB1DF96-07C3-4DCD-8AE7-ABB52C385565}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8EB1DF96-07C3-4DCD-8AE7-ABB52C385565}.Release|x64.ActiveCfg = Release|Any CPU
+		{8EB1DF96-07C3-4DCD-8AE7-ABB52C385565}.Release|x64.Build.0 = Release|Any CPU
+		{8EB1DF96-07C3-4DCD-8AE7-ABB52C385565}.Release|x86.ActiveCfg = Release|Any CPU
+		{8EB1DF96-07C3-4DCD-8AE7-ABB52C385565}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -50,5 +64,6 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{829EBF28-D80E-42E0-A583-898D3A727655} = {1AE8ACA6-933B-BF2A-3671-3E2EAC007D16}
 		{C35899F1-3BA2-4BDE-84EC-0E4EC9CFBDAE} = {1AE8ACA6-933B-BF2A-3671-3E2EAC007D16}
+		{8EB1DF96-07C3-4DCD-8AE7-ABB52C385565} = {1AE8ACA6-933B-BF2A-3671-3E2EAC007D16}
 	EndGlobalSection
 EndGlobal
