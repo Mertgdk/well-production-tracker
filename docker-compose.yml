@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: welltracker
+      POSTGRES_USER: welltracker
+      POSTGRES_PASSWORD: welltracker
+    ports:
+      - "5433:5432" # yereldeki 5432 PostgreSQL ile çakışmasın diye host portu 5433
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U welltracker -d welltracker"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=welltracker;Username=welltracker;Password=welltracker"
+      ASPNETCORE_URLS: "http://+:8080"
+      # Demo anahtarı. Yerel geliştirme dışında gerçek bir gizli anahtarla (en az 32 karakter) değiştirin.
+      Jwt__Key: "${JWT_KEY:-docker-demo-key-change-me-0123456789abcdef}"
+    ports:
+      - "5000:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
