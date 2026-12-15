@@ -1,0 +1,12 @@
+body {
+  margin: 0;
+}
+
+/* Koyu temada OpenStreetMap karolarını karartır; harita göz almasın. */
+.map-tiles-dark {
+  filter: brightness(0.75) invert(1) contrast(0.9) hue-rotate(200deg) saturate(0.4);
+}
+
+.leaflet-container {
+  font-family: inherit;
+}
