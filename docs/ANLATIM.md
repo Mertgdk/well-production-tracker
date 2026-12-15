@@ -178,7 +178,7 @@ $\mu$ ve $\sigma$, **bugünden önceki** 30 günün ortalaması ve standart sapm
 
 - *Token localStorage'da, XSS riski?* Evet, XSS olursa token çalınabilir. Alternatif HttpOnly cookie'dir (JavaScript okuyamaz) ama CSRF koruması gerekir. Demo için localStorage'ı seçtim; gerçek sistemde HttpOnly cookie + kısa ömürlü access token + refresh token düşünülür.
 - *Token iptal (logout) nasıl?* JWT durumsuz olduğu için süre dolana kadar geçerlidir. Gerçek sistemde kısa ömür + refresh token ya da sunucu tarafı engelleme listesi kullanılır.
-- *JWT anahtarı?* Koddaki anahtar demo içindir; Docker'da `JWT_KEY` ortam değişkeniyle değiştirilir. Program 32 karakterden kısa anahtarla başlamaz (HS256 için en az 256 bit).
+- *JWT anahtarı?* Repoda gerçek anahtar yok. Yerel geliştirme anahtarı yalnız `appsettings.Development.json` içinde; Docker'da anahtar ve veritabanı şifresi git'e girmeyen `.env` dosyasından (`JWT_KEY`, `POSTGRES_PASSWORD`) gelir, örneği `.env.example`. Program 32 karakterden kısa anahtarla başlamaz (HS256 için en az 256 bit).
 
 ---
 
