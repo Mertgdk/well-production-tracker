@@ -24,9 +24,10 @@ Petrol sahasındaki kuyuların günlük üretimini izleyen, Arps azalım eğrisi
 
 ## Hızlı başlangıç
 
-Gereken tek şey Docker:
+Gereken tek şey Docker. Gizli değerler (veritabanı şifresi, JWT anahtarı) repoda tutulmaz; önce örnek dosyadan `.env` oluşturun:
 
 ```bash
+cp .env.example .env
 docker compose up --build
 ```
 
@@ -35,7 +36,7 @@ docker compose up --build
 | http://localhost:8080 | Web arayüzü (nginx) |
 | http://localhost:8080/swagger | Swagger UI (nginx üzerinden API) |
 | http://localhost:5000 | API (doğrudan) |
-| localhost:5433 | PostgreSQL (kullanıcı/şifre/db: `welltracker`) |
+| localhost:5433 | PostgreSQL (kullanıcı/db: `welltracker`, şifre: `.env` içindeki `POSTGRES_PASSWORD`) |
 
 İlk açılışta API migration'ları uygular ve örnek veriyi üretir: 3 saha, 20 kuyu, kuyu başına 3 yıllık günlük üretim (21.900 satır). Arka plan servisi hemen bir anomali taraması yapar ve bilerek düşüş eklenmiş 3 kuyu (W-04, W-10, W-16) için bakım talebi açar.
 
@@ -47,7 +48,7 @@ docker compose up --build
 | `engineer` | `Engineer123!` | Mühendis | Kuyu ekleme/düzenleme, anomali taraması, teknisyen atama |
 | `tech` | `Tech123!` | Teknisyen | Görüntüleme, talep açma, iş üstlenme ve durum güncelleme |
 
-> Bunlar yalnız yerel demo içindir. Gerçek ortamda `JWT_KEY` ortam değişkeni (en az 32 karakter) ve veritabanı şifresi değiştirilmelidir.
+> Bunlar yalnız yerel demo içindir. Gizli değerler repoda değil, git'e girmeyen `.env` dosyasındadır (`JWT_KEY` en az 32 karakter, `POSTGRES_PASSWORD`). Yerel geliştirme anahtarı yalnız `appsettings.Development.json` içindedir; üretim ayarında anahtar boştur ve verilmezse API başlamaz.
 
 ## Özellikler
 

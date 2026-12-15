@@ -4,7 +4,7 @@ services:
     environment:
       POSTGRES_DB: welltracker
       POSTGRES_USER: welltracker
-      POSTGRES_PASSWORD: welltracker
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env dosyasinda POSTGRES_PASSWORD tanimlayin}
     ports:
       - "5433:5432" # yereldeki 5432 PostgreSQL ile çakışmasın diye host portu 5433
     volumes:
@@ -18,10 +18,10 @@ services:
   api:
     build: ./backend
     environment:
-      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=welltracker;Username=welltracker;Password=welltracker"
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=welltracker;Username=welltracker;Password=${POSTGRES_PASSWORD}"
       ASPNETCORE_URLS: "http://+:8080"
-      # Demo anahtarı. Yerel geliştirme dışında gerçek bir gizli anahtarla (en az 32 karakter) değiştirin.
-      Jwt__Key: "${JWT_KEY:-docker-demo-key-change-me-0123456789abcdef}"
+      # Gizli değerler repoda değil, .env dosyasında durur (bkz. .env.example).
+      Jwt__Key: "${JWT_KEY:?.env dosyasinda JWT_KEY tanimlayin (en az 32 karakter)}"
     ports:
       - "5000:8080"
     depends_on:
